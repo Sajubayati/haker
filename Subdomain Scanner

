@@ -1,0 +1,12 @@
+import requests
+
+domain = input("Enter main domain (example.com): ")
+subdomains = ['www', 'mail', 'ftp', 'test', 'admin']
+
+for sub in subdomains:
+    url = f"http://{sub}.{domain}"
+    try:
+        res = requests.get(url)
+        print(f"[+] Found subdomain: {url}")
+    except:
+        pass
